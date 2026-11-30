@@ -124,6 +124,9 @@
     <input type="number" id="f-price" min="0" step="1" placeholder="Ж: 2990">
     <div class="price-out" id="price-out"></div>
 
+    <label>Үндсэн үнэ — хямдралын өмнөх (¥) <span class="hint">(зөвхөн хямдралтай бараанд бөглөнө; сайт дээр зураастай харагдаж, хямдрын хувь тооцогдоно)</span></label>
+    <input type="number" id="f-origprice" min="0" step="1" placeholder="Ж: 3990">
+
     <label>Үндсэн зургийн холбоос</label>
     <input type="text" id="f-img" placeholder="https://…">
     <div class="img-msg" id="img-msg"></div>
@@ -297,7 +300,7 @@ function nextVersion(v) {
 function splitList(txt, sep) { return txt.split(sep).map(x => x.trim()).filter(Boolean); }
 
 function clearForm(keepSelections) {
-  ['f-name', 'f-namemn', 'f-nameen', 'f-price', 'f-img', 'f-images', 'f-desc', 'f-descen', 'f-descjp', 'f-colors', 'f-sizes', 'f-url', 'f-soldout'].forEach(id => { $(id).value = ''; });
+  ['f-name', 'f-namemn', 'f-nameen', 'f-price', 'f-origprice', 'f-img', 'f-images', 'f-desc', 'f-descen', 'f-descjp', 'f-colors', 'f-sizes', 'f-url', 'f-soldout'].forEach(id => { $(id).value = ''; });
   if (!keepSelections) $('f-sale').checked = false;
   $('price-out').textContent = ''; $('img-msg').textContent = ''; $('img-preview').style.display = 'none';
   $('color-tr-box').innerHTML = ''; imgOk = null;
@@ -366,6 +369,8 @@ function collectProduct() {
   if (type === 'brand' && $('f-brandonly').checked) p.brandOnly = true;
   p.name = name; p.nameMn = nameMn; p.nameEn = nameEn;
   p.price = official + 500; p.weightKg = weight; p.img = img;
+  const origOfficial = parseInt($('f-origprice').value, 10);
+  if (sale && origOfficial > official) p.origPrice = origOfficial + 500;
   p.desc = withSuffix($('f-desc').value, suffixMn);
   p.descEn = withSuffix($('f-descen').value, suffixEn);
   p.descJp = withSuffix($('f-descjp').value || name, suffixJp);

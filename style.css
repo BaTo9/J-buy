@@ -3873,3 +3873,29 @@ button.support-chat-btn {
 .fav-remove:hover {
     transform: scale(1.15);
 }
+/* Sale price display: -% badge, struck-through original price, red sale price */
+.sale-badge {
+    display: inline-block;
+    background: #d62027;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+.price-old {
+    color: #9aa0a6;
+    text-decoration: line-through;
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-right: 7px;
+}
+.price-sale {
+    color: #d62027;
+}
+.detail-info .sale-badge {
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+}
