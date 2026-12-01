@@ -3525,6 +3525,13 @@ button.support-chat-btn {
     }
 }
 
+/* Extremely narrow screens: language lives in the side menu flags, hide the header select */
+@media (max-width: 340px) {
+    .header-actions .lang-select {
+        display: none;
+    }
+}
+
 /* Language select: full flag+letters visible, no up/down arrow */
 .lang-select {
     -webkit-appearance: none;
