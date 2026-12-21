@@ -1171,6 +1171,7 @@ const translations = {
     mn: {
         // Header
         search_placeholder: 'Бараа хайх...',
+        new_year_greeting: 'Шинэ жилийн мэнд хүргэе!',
         // Nav
         nav_home: 'Нүүр', nav_products: 'Бараанууд', nav_features: 'Давуу тал', nav_contact: 'Холбоо барих',
         // Hero
@@ -1290,6 +1291,7 @@ const translations = {
     },
     en: {
         search_placeholder: 'Search products...',
+        new_year_greeting: 'Happy New Year!',
         nav_home: 'Home', nav_products: 'Products', nav_features: 'Features', nav_contact: 'Contact',
         hero_title: 'ORDER ANYTHING YOU WANT FROM JAPAN',
         hero_desc: 'Shop directly from Japan\'s top brands. Fast, reliable, authentic.',
@@ -1396,6 +1398,7 @@ const translations = {
     },
     jp: {
         search_placeholder: '商品を検索...',
+        new_year_greeting: 'あけましておめでとうございます！',
         nav_home: 'ホーム', nav_products: '商品', nav_features: '強み', nav_contact: 'お問い合わせ',
         hero_title: '日本から欲しい商品を注文しよう',
         hero_desc: '日本のトップブランドから直接購入。迅速、信頼、本物。',
@@ -3328,3 +3331,59 @@ document.addEventListener('click', (e) => {
     }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleSupportPanel(false); });
+
+// ===== New Year theme (temporary) — active only before 2027-01-01 00:00 JST =====
+(function initNewYearTheme() {
+    const NY_DEADLINE_MS = Date.UTC(2026, 11, 31, 15, 0, 0); // 2027-01-01 00:00 JST
+    if (Date.now() >= NY_DEADLINE_MS) return;
+    const banner = document.getElementById('new-year-banner');
+    if (banner) banner.hidden = false;
+    const tree = document.getElementById('ny-logo-tree');
+    if (tree) tree.hidden = false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w = 0, h = 0, flakes = [], rafId = null;
+    function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(90, Math.max(30, Math.floor(w / 16)));
+        flakes = [];
+        for (let i = 0; i < count; i++) {
+            flakes.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 1 + Math.random() * 2.2,
+                s: 0.4 + Math.random() * 0.9,
+                drift: Math.random() * Math.PI * 2,
+                driftSpeed: 0.005 + Math.random() * 0.015
+            });
+        }
+    }
+    function tick() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(205,220,245,0.95)';
+        ctx.beginPath();
+        for (const f of flakes) {
+            f.drift += f.driftSpeed;
+            f.y += f.s;
+            f.x += Math.sin(f.drift) * 0.6;
+            if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+            if (f.x > w + 4) f.x = -4; else if (f.x < -4) f.x = w + 4;
+            ctx.moveTo(f.x + f.r, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        rafId = requestAnimationFrame(tick);
+    }
+    function start() { if (rafId === null) rafId = requestAnimationFrame(tick); }
+    function stop() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } }
+    resize();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+    start();
+})();

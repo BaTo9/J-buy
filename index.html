@@ -14,7 +14,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="JAPANBUY">
     <title>JAPANBUY-Online-Store</title>
-    <link rel="stylesheet" href="style.css?v=20261027ek">
+    <link rel="stylesheet" href="style.css?v=20261027el">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-83YHVTYKKC"></script>
@@ -27,12 +28,18 @@
 </head>
 
 <body>
+    <!-- NEW YEAR BANNER (temporary; shown only before 2027-01-01 JST, gated in script.js) -->
+    <div id="new-year-banner" class="new-year-banner" hidden>
+        <span aria-hidden="true">🎄</span>
+        <span data-i18n="new_year_greeting">Шинэ жилийн мэнд хүргэе!</span>
+    </div>
     <!-- HEADER -->
     <header class="header">
         <div class="container header-container">
             <div class="logo" onclick="navigateTo('home')" role="button" tabindex="0">
                 <img class="logo-img" src="logo-jb.jpg?v=2" alt="JAPANBUY">
                 <h1 class="logo-text">JAPAN<span>BUY</span></h1>
+                <i class="fa-solid fa-tree ny-logo-tree" id="ny-logo-tree" hidden aria-hidden="true"></i>
             </div>
 
             <div class="search-bar">
@@ -1111,7 +1118,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js?v=20261027gy"></script>
+    <script src="script.js?v=20261027gz"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
