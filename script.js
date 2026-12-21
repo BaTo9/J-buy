@@ -3348,6 +3348,52 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleSupp
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     let w = 0, h = 0, flakes = [], rafId = null;
+    function drawFlake(f) {
+        const r = f.r;
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.strokeStyle = 'rgba(110,155,215,' + f.alpha + ')';
+        ctx.fillStyle = 'rgba(110,155,215,' + f.alpha + ')';
+        ctx.lineWidth = Math.max(1, r * 0.14);
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+            ctx.save();
+            ctx.rotate((Math.PI / 3) * i);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -r);
+            const b1 = r * 0.52, b2 = r * 0.78, s1 = r * 0.30, s2 = r * 0.22;
+            ctx.moveTo(0, -b1); ctx.lineTo(-s1, -b1 - s1 * 0.75);
+            ctx.moveTo(0, -b1); ctx.lineTo(s1, -b1 - s1 * 0.75);
+            ctx.moveTo(0, -b2); ctx.lineTo(-s2, -b2 - s2 * 0.7);
+            ctx.moveTo(0, -b2); ctx.lineTo(s2, -b2 - s2 * 0.7);
+            ctx.stroke();
+            if (f.variant === 1) {
+                ctx.beginPath();
+                ctx.arc(0, -r * 0.97, Math.max(0.8, r * 0.10), 0, Math.PI * 2);
+                ctx.fill();
+            } else if (f.variant === 2) {
+                ctx.save();
+                ctx.translate(0, -r * 0.38);
+                ctx.rotate(Math.PI / 4);
+                const d = r * 0.17;
+                ctx.strokeRect(-d / 2, -d / 2, d, d);
+                ctx.restore();
+            }
+            ctx.restore();
+        }
+        if (f.variant === 0) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.18, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.arc(0, 0, Math.max(0.7, r * 0.07), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
     function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
@@ -3357,27 +3403,28 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleSupp
             flakes.push({
                 x: Math.random() * w,
                 y: Math.random() * h,
-                r: 1 + Math.random() * 2.2,
-                s: 0.4 + Math.random() * 0.9,
+                r: 3 + Math.random() * 6,
+                s: 0.35 + Math.random() * 0.85,
                 drift: Math.random() * Math.PI * 2,
-                driftSpeed: 0.005 + Math.random() * 0.015
+                driftSpeed: 0.005 + Math.random() * 0.015,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.01,
+                variant: i % 3,
+                alpha: 0.5 + Math.random() * 0.45
             });
         }
     }
     function tick() {
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = 'rgba(205,220,245,0.95)';
-        ctx.beginPath();
         for (const f of flakes) {
             f.drift += f.driftSpeed;
+            f.rot += f.rotSpeed;
             f.y += f.s;
             f.x += Math.sin(f.drift) * 0.6;
-            if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-            if (f.x > w + 4) f.x = -4; else if (f.x < -4) f.x = w + 4;
-            ctx.moveTo(f.x + f.r, f.y);
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            if (f.y > h + 12) { f.y = -12; f.x = Math.random() * w; }
+            if (f.x > w + 12) f.x = -12; else if (f.x < -12) f.x = w + 12;
+            drawFlake(f);
         }
-        ctx.fill();
         rafId = requestAnimationFrame(tick);
     }
     function start() { if (rafId === null) rafId = requestAnimationFrame(tick); }
